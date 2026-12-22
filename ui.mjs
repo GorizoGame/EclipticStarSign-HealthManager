@@ -28,7 +28,7 @@ export function mountUI(game) {
     if(result) message(result==="draw"?"引き分け":(result==="white"?"白":"黒")+"勝利");
   }
   $("sides").onclick = e => {if(e.target.dataset.side){side=e.target.dataset.side;render();}};
-  $("status").onclick = e => {if(e.target.dataset.status==="end"){endTurn(game);side=game.active;render();}if(e.target.dataset.status==="boost"){message(spendBoost(game)?"強化ポイント消費":"使用不可");render();}};
+  $("status").onclick = e => {if(e.target.dataset.status==="end"){endTurn(game);side=game.active;render();}if(e.target.dataset.status==="boost"&&!resultOf(game)){message(spendBoost(game)?"強化ポイント消費":"使用不可");render();}};
   $("pieces").onclick = e => {const card=e.target.closest("[data-id]");if(!card)return;const id=Number(card.dataset.id);if(e.target.dataset.delta)adjust([id],Number(e.target.dataset.delta));if(e.target.hasAttribute("data-detail"))open("detail",id);};
   $("pieces").onchange = e => {const card=e.target.closest("[data-id]");if(!card)return;const p=player().pieces[Number(card.dataset.id)], h=healthView(p.light), v=Number(e.target.value);if(!Number.isInteger(v)||v<1||v>6){render();return;}const next=e.target.hasAttribute("data-rank")?(6-v)*6+h.light:(6-h.rank)*6+v;adjust([p.id],next-p.light);};
   function open(kind,id=null) {
@@ -54,7 +54,7 @@ export function mountUI(game) {
   $("editor").onclose=()=>{
     if($("editor").returnValue!=="apply")return;
     const ids=[...$("dialog-body").querySelectorAll("[name=targets]:checked")].map(e=>Number(e.value));
-    if(action==="reset"){Object.assign(game,createGame(),{quietTurns:0,damageThisTurn:false});const first=$("first").value;game.active=first==="random"?(Math.random()<.5?"white":"black"):first;side=game.active;}
+    if(action==="reset"){message("");Object.assign(game,createGame(),{quietTurns:0,damageThisTurn:false});const first=$("first").value;game.active=first==="random"?(Math.random()<.5?"white":"black"):first;side=game.active;}
     else if(resultOf(game))return;
     else if(action==="health"){const d=Number($("delta").value);if(Number.isInteger(d))adjust(ids,d);}
     else if(action==="effect")ids.forEach(id=>addEffect(player().pieces[id],$("kind").value,Number($("turns").value),Number($("amount").value)));
