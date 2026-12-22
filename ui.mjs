@@ -4,7 +4,7 @@ import { applyBatch, endTurn, resultOf, nightOf, recordDamage } from "./turn.mjs
 const names = ["ラウンド","プリンセス","エメラルド","マーキス","ペア","トリリアント"];
 const $ = id => document.getElementById(id);
 export function mountUI(game) {
-  let side = "white", action = "", target = null;
+  let side = game.active, action = "", target = null;
   const player = () => game.players[side];
   const message = s => $("message").textContent = s;
   function adjust(ids, delta) {
