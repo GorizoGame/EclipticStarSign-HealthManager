@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>駒体力管理</title><link rel="stylesheet" href="style.css?v=0.1.0"></head>
+<body><main><header><small>ECLIPTIC STAR SIGN / 0.1.0</small><h1>駒体力管理</h1></header>
+<nav id="sides"><button data-side="white">白</button><button data-side="black">黒</button></nav>
+<section id="status" aria-live="polite"></section><section id="pieces"></section>
+<nav id="actions"><button data-action="effect">一括効果</button><button data-action="health">一括体力</button><button data-action="cleanse">デバフ解除</button><button data-action="remove">効果解除</button><button data-action="reset">リセット</button></nav>
+<dialog id="editor"><form method="dialog"><h2 id="dialog-title"></h2><div id="dialog-body"></div><button value="cancel">閉じる</button><button value="apply">適用</button></form></dialog>
+<p id="message" role="status"></p></main><script type="module" src="main.mjs?v=0.1.0"></script></body></html>
