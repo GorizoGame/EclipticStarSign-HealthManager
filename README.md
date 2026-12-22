@@ -1,0 +1,2 @@
+# EclipticStarSign-HealthManager
+イクリプティックスターサイン 駒体力管理サポートツール
